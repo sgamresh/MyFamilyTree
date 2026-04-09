@@ -8,7 +8,7 @@ const elements = {
   statusText: document.querySelector("#statusText")
 };
 
-function rerender() {
+function rerender(options = {}) {
   renderTree({
     rootElement: elements.treeRoot,
     template: elements.cardTemplate,
@@ -17,6 +17,18 @@ function rerender() {
 
   const total = appState.data.members.length;
   elements.statusText.textContent = `Members: ${total}`;
+
+  if (options.focusMemberId) {
+    const targetNode = elements.treeRoot.querySelector(
+      `.tree-node[data-node-id="${options.focusMemberId}"]`
+    );
+    const targetCard = targetNode?.querySelector(".member-card");
+
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      targetCard.classList.add("is-selected");
+    }
+  }
 }
 
 async function bootstrap() {

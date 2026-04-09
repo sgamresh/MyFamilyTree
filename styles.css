@@ -95,6 +95,50 @@ body {
   margin: 0;
 }
 
+.family-sections {
+  display: grid;
+  gap: 1rem;
+}
+
+.family-section {
+  border: 1px solid #d6e5e1;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.65rem 0.5rem 0.8rem;
+}
+
+.family-section:nth-child(6n + 1) {
+  background: linear-gradient(180deg, rgba(232, 246, 242, 0.9), rgba(255, 255, 255, 0.76));
+}
+
+.family-section:nth-child(6n + 2) {
+  background: linear-gradient(180deg, rgba(249, 241, 221, 0.88), rgba(255, 255, 255, 0.76));
+}
+
+.family-section:nth-child(6n + 3) {
+  background: linear-gradient(180deg, rgba(232, 238, 250, 0.9), rgba(255, 255, 255, 0.76));
+}
+
+.family-section:nth-child(6n + 4) {
+  background: linear-gradient(180deg, rgba(247, 231, 236, 0.9), rgba(255, 255, 255, 0.76));
+}
+
+.family-section:nth-child(6n + 5) {
+  background: linear-gradient(180deg, rgba(238, 244, 230, 0.9), rgba(255, 255, 255, 0.76));
+}
+
+.family-section:nth-child(6n + 6) {
+  background: linear-gradient(180deg, rgba(230, 241, 248, 0.9), rgba(255, 255, 255, 0.76));
+}
+
+.family-head-title {
+  margin: 0 0 0.55rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #20524d;
+  letter-spacing: 0.02em;
+}
+
 .tree-node {
   position: relative;
   text-align: center;

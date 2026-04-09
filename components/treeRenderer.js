@@ -147,6 +147,30 @@ function childIdsForGroup(groupIds, pathVisited) {
   return [...childIds];
 }
 
+function collectSectionMemberIds(topId) {
+  const collected = new Set();
+  const queue = [topId];
+
+  while (queue.length > 0) {
+    const currentId = queue.shift();
+    if (!currentId || collected.has(currentId)) {
+      continue;
+    }
+
+    const groupIds = groupedMemberIdsFor(currentId);
+    groupIds.forEach((id) => collected.add(id));
+
+    const children = childIdsForGroup(groupIds, new Set());
+    children.forEach((childId) => {
+      if (!collected.has(childId)) {
+        queue.push(childId);
+      }
+    });
+  }
+
+  return [...collected];
+}
+
 function getTopLevelMemberIds() {
   const topIds = appState.data.members
     .filter((member) => member.parents.length === 0)
@@ -171,6 +195,14 @@ function getTopLevelMemberIds() {
   return appState.data.rootId ? [appState.data.rootId] : [];
 }
 
+function familyHeadLabel(topId) {
+  const names = groupedMemberIdsFor(topId)
+    .map((id) => getMemberById(id)?.name)
+    .filter(Boolean);
+
+  return names.join(" & ");
+}
+
 function coupleColorForGroup(groupIds) {
   const key = [...groupIds].sort().join("|");
   const sum = key.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
@@ -179,6 +211,7 @@ function coupleColorForGroup(groupIds) {
 
 function renderNode({
   nodeId,
+  topFamilyId,
   container,
   template,
   pathVisited,
@@ -235,14 +268,18 @@ function renderNode({
       onToggleChildren: () => {
         if (appState.expandedDown.has(nodeId)) {
           appState.expandedDown.delete(nodeId);
-        } else {
-          // Accordion behavior with path preservation:
-          // keep clicked branch and its ancestor path open so children remain visible.
-          const keepOpen = ancestorIdsFor(nodeId);
-          keepOpen.add(nodeId);
-          appState.expandedDown = keepOpen;
+          onStateChange();
+          return;
         }
-        onStateChange();
+
+        const keepOpen = ancestorIdsFor(nodeId);
+        keepOpen.add(nodeId);
+        appState.expandedDown = keepOpen;
+
+        onStateChange({
+          focusMemberId: childIds[0] || "",
+          sourceTopId: topFamilyId
+        });
       },
       onSelect: () => {
         appState.selectedId = groupMemberId;
@@ -266,6 +303,7 @@ function renderNode({
       const item = document.createElement("li");
       renderNode({
         nodeId: childId,
+        topFamilyId,
         container: item,
         template,
         pathVisited: new Set(nextVisited),
@@ -298,21 +336,38 @@ export function renderTree({
   const stage = document.createElement("div");
   stage.className = "tree-stage";
 
-  const rootList = document.createElement("ul");
-  rootList.className = "branch";
+  const sections = document.createElement("div");
+  sections.className = "family-sections";
 
   topLevelIds.forEach((topId) => {
+    const section = document.createElement("section");
+    section.className = "family-section";
+    section.dataset.familyRoot = topId;
+    section.dataset.memberIds = `,${collectSectionMemberIds(topId).join(",")},`;
+
+    const title = document.createElement("h3");
+    title.className = "family-head-title";
+    title.textContent = familyHeadLabel(topId) || "Family Head";
+    section.appendChild(title);
+
+    const list = document.createElement("ul");
+    list.className = "branch";
+
     const item = document.createElement("li");
     renderNode({
       nodeId: topId,
+      topFamilyId: topId,
       container: item,
       template,
       pathVisited: new Set(),
       onStateChange
     });
-    rootList.appendChild(item);
+
+    list.appendChild(item);
+    section.appendChild(list);
+    sections.appendChild(section);
   });
 
-  stage.appendChild(rootList);
+  stage.appendChild(sections);
   rootElement.appendChild(stage);
 }
