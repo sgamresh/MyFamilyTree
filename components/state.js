@@ -18,8 +18,9 @@ export function setData(data) {
     appState.selectedId = data.rootId;
   }
 
-  // Keep tree top-down expanded across all generations by default.
-  appState.expandedDown = new Set(data.members.map((member) => member.id));
+  const firstTopLevelId = data.members.find((member) => member.parents.length === 0)?.id || data.rootId;
+  // Keep one branch open by default so accordion child toggles behave predictably.
+  appState.expandedDown = firstTopLevelId ? new Set([firstTopLevelId]) : new Set();
   appState.expandedUp = new Set([data.rootId]);
 }
 

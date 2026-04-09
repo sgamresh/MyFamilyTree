@@ -42,6 +42,7 @@ export function createMemberCard({
   member,
   childCount,
   relationSummary,
+  coupleColor = "",
   isChildrenExpanded,
   isSelected,
   isLineage,
@@ -84,6 +85,11 @@ export function createMemberCard({
 
   if (member.isDeceased) {
     card.classList.add("is-deceased");
+  }
+
+  if (coupleColor) {
+    card.classList.add("is-couple");
+    card.style.setProperty("--couple-color", coupleColor);
   }
 
   if (isSelected) {

@@ -60,7 +60,7 @@
                                         "m1"
                                     ],
                         "spouses":  [
-
+                                        "m12"
                                     ]
                     },
                     {
@@ -199,7 +199,9 @@
                                         "email":  ""
                                     },
                         "children":  [
-                                         "m1"
+                                         "m1",
+                                         "m13",
+                                         "m14"
                                      ],
                         "parents":  [
 
@@ -220,7 +222,9 @@
                                         "email":  ""
                                     },
                         "children":  [
-                                         "m1"
+                                         "m1",
+                                         "m13",
+                                         "m14"
                                      ],
                         "parents":  [
 
@@ -229,6 +233,71 @@
                                         "m10"
                                     ],
                         "isDeceased":  true
+                    },
+                    {
+                        "id":  "m12",
+                        "name":  "Sonali Pandy",
+                        "relationship":  "Wife",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+
+                                     ],
+                        "parents":  [
+
+                                    ],
+                        "spouses":  [
+                                        "m3"
+                                    ],
+                        "isDeceased":  false
+                    },
+                    {
+                        "id":  "m13",
+                        "name":  "Ganeswar Pradhan",
+                        "relationship":  "Brother",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+
+                                     ],
+                        "parents":  [
+                                        "m10",
+                                        "m11"
+                                    ],
+                        "spouses":  [
+
+                                    ],
+                        "isDeceased":  false
+                    },
+                    {
+                        "id":  "m14",
+                        "name":  "Parameshwar Pradhan",
+                        "relationship":  "Brother",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+
+                                     ],
+                        "parents":  [
+                                        "m10",
+                                        "m11"
+                                    ],
+                        "spouses":  [
+
+                                    ],
+                        "isDeceased":  false
                     }
                 ]
 }

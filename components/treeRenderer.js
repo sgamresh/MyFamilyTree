@@ -1,6 +1,8 @@
 import { appState, getMemberById } from "./state.js";
 import { createMemberCard } from "./memberCard.js";
 
+const COUPLE_COLORS = ["#7FA8A2", "#9AAE7F", "#8EA0C7", "#C0969C", "#8FAFC8", "#B89A75"];
+
 function createBranchContainer(className) {
   const container = document.createElement("div");
   container.className = `collapsed-container ${className}`;
@@ -87,6 +89,28 @@ function buildLineageToRoot(memberId) {
   return lineage;
 }
 
+function ancestorIdsFor(memberId) {
+  const ancestors = new Set();
+  const queue = [memberId];
+
+  while (queue.length > 0) {
+    const currentId = queue.shift();
+    const current = getMemberById(currentId);
+    if (!current) {
+      continue;
+    }
+
+    current.parents.forEach((parentId) => {
+      if (!ancestors.has(parentId)) {
+        ancestors.add(parentId);
+        queue.push(parentId);
+      }
+    });
+  }
+
+  return ancestors;
+}
+
 function groupedMemberIdsFor(baseId) {
   const base = getMemberById(baseId);
   if (!base) {
@@ -147,6 +171,12 @@ function getTopLevelMemberIds() {
   return appState.data.rootId ? [appState.data.rootId] : [];
 }
 
+function coupleColorForGroup(groupIds) {
+  const key = [...groupIds].sort().join("|");
+  const sum = key.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  return COUPLE_COLORS[sum % COUPLE_COLORS.length];
+}
+
 function renderNode({
   nodeId,
   container,
@@ -176,6 +206,7 @@ function renderNode({
 
   const childIds = childIdsForGroup(groupIds, nextVisited);
   const isChildrenExpanded = appState.expandedDown.has(nodeId);
+  const coupleColor = groupIds.length > 1 ? coupleColorForGroup(groupIds) : "";
 
   groupIds.forEach((groupMemberId, index) => {
     const groupMember = getMemberById(groupMemberId);
@@ -183,11 +214,19 @@ function renderNode({
       return;
     }
 
+    if (index > 0) {
+      const love = document.createElement("span");
+      love.className = "spouse-love-symbol";
+      love.textContent = "\u2665";
+      groupEl.appendChild(love);
+    }
+
     const card = createMemberCard({
       template,
       member: groupMember,
       childCount: index === 0 ? childIds.length : 0,
       relationSummary: relationSummaryText(groupMember),
+      coupleColor,
       isChildrenExpanded,
       isSelected: appState.selectedId === groupMemberId,
       isLineage: appState.lineageIds.has(groupMemberId),
@@ -197,7 +236,11 @@ function renderNode({
         if (appState.expandedDown.has(nodeId)) {
           appState.expandedDown.delete(nodeId);
         } else {
-          appState.expandedDown.add(nodeId);
+          // Accordion behavior with path preservation:
+          // keep clicked branch and its ancestor path open so children remain visible.
+          const keepOpen = ancestorIdsFor(nodeId);
+          keepOpen.add(nodeId);
+          appState.expandedDown = keepOpen;
         }
         onStateChange();
       },

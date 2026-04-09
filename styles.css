@@ -111,6 +111,16 @@ body {
   gap: 0.7rem;
   width: 100%;
   max-width: 100%;
+  align-items: center;
+}
+
+.spouse-love-symbol {
+  color: #c63c6d;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0.05rem;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
 
 .branch {
@@ -210,6 +220,15 @@ body {
 .member-card.is-lineage {
   border-color: #3d8b6d;
   background: linear-gradient(160deg, #f7fffc, #f2fcf7);
+}
+
+.member-card.is-couple {
+  border-color: var(--couple-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--couple-color) 35%, transparent), 0 5px 16px rgba(19, 48, 43, 0.09);
+}
+
+.member-card.is-couple .member-relationship {
+  color: var(--couple-color);
 }
 
 .member-card.is-deceased {
