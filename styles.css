@@ -1,0 +1,341 @@
+:root {
+  --bg: #f4f8f7;
+  --panel: #ffffff;
+  --panel-border: #dbe7e3;
+  --text: #12211d;
+  --muted: #5c716a;
+  --accent: #0f766e;
+  --warm: #f59e0b;
+  --line: #8bb8ae;
+  --shadow: 0 10px 26px rgba(16, 46, 41, 0.08);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 0% 0%, #e6f4f1 0%, rgba(230, 244, 241, 0) 50%),
+    radial-gradient(circle at 100% 100%, #faedcf 0%, rgba(250, 237, 207, 0) 35%),
+    var(--bg);
+}
+
+.app-header {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid var(--panel-border);
+  background: linear-gradient(120deg, #f9fcfb, #eef8f5);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.app-header p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.app-layout {
+  padding: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tree-panel {
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: calc(100vh - 140px);
+}
+
+.tree-toolbar {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.zoom-controls button {
+  border: 1px solid #bddfd8;
+  background: #ebf8f5;
+  color: #134944;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font: inherit;
+  padding: 0.42rem 0.65rem;
+}
+
+.zoom-level {
+  min-width: 56px;
+  text-align: center;
+  color: #18443f;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.tree-root {
+  position: relative;
+  overflow: hidden;
+  min-height: 70vh;
+  cursor: grab;
+  background-image:
+    linear-gradient(to right, rgba(139, 184, 174, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 184, 174, 0.13) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.tree-root.is-panning {
+  cursor: grabbing;
+}
+
+.tree-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  padding: 1.2rem;
+}
+
+.tree-node {
+  position: relative;
+  text-align: center;
+  padding: 0.2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.member-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.branch {
+  list-style: none;
+  margin: 0.2rem 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.branch > li {
+  position: relative;
+  padding-top: 0.7rem;
+}
+
+.children-branch {
+  position: relative;
+  width: 100%;
+}
+
+.branch-label {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4c6d65;
+  font-weight: 700;
+}
+
+.children-branch .branch {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.children-branch .branch::before {
+  content: "";
+  position: absolute;
+  top: -0.2rem;
+  left: 50%;
+  width: calc(100% - 3.4rem);
+  max-width: 320px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(to right, transparent, var(--line), transparent);
+}
+
+.children-branch .branch > li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.2rem;
+  width: 2px;
+  height: 0.95rem;
+  transform: translateX(-50%);
+  background: var(--line);
+}
+
+.children-branch::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 0.8rem;
+  transform: translateX(-50%);
+  background: var(--line);
+  top: -0.1rem;
+}
+
+.children-branch:not(.expanded)::before {
+  display: none;
+}
+
+.member-card {
+  width: min(290px, 95vw);
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  box-shadow: 0 5px 16px rgba(19, 48, 43, 0.09);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(14, 53, 47, 0.14);
+}
+
+.member-card.is-selected {
+  border-color: var(--warm);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24), 0 8px 20px rgba(245, 158, 11, 0.2);
+}
+
+.member-card.is-lineage {
+  border-color: #3d8b6d;
+  background: linear-gradient(160deg, #f7fffc, #f2fcf7);
+}
+
+.member-card.is-deceased {
+  border-color: #6a7077;
+  background: linear-gradient(160deg, #f0f2f4, #dde2e7);
+  box-shadow: 0 5px 16px rgba(31, 36, 41, 0.16);
+}
+
+.member-card.is-deceased .member-image {
+  filter: grayscale(1) contrast(1.05) brightness(0.92);
+}
+
+.member-card.is-deceased .member-name,
+.member-card.is-deceased .member-relationship,
+.member-card.is-deceased .member-description,
+.member-card.is-deceased .member-contact,
+.member-card.is-deceased .member-relations {
+  color: #23282d;
+}
+
+.member-card.is-collapsed .member-description,
+.member-card.is-collapsed .member-contact {
+  display: none;
+}
+
+.member-image {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #cde7e1, #f2e2c5);
+}
+
+.member-body {
+  padding: 0.7rem;
+}
+
+.member-name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.member-relationship {
+  margin: 0.25rem 0 0;
+  color: #114f4a;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.member-description,
+.member-contact {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.member-relations {
+  margin: 0.45rem 0 0;
+  color: #2d5a53;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.member-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.member-actions button {
+  border: 1px solid #bddfd8;
+  background: #ebf8f5;
+  color: #134944;
+  font-size: 0.78rem;
+  padding: 0.43rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.collapsed-container {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.28s ease, opacity 0.24s ease;
+}
+
+.collapsed-container.expanded {
+  max-height: 2500px;
+  opacity: 1;
+}
+
+@media (max-width: 980px) {
+  .tree-panel {
+    min-height: calc(100vh - 120px);
+  }
+
+  .tree-toolbar {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,234 @@
+{
+    "rootId":  "m1",
+    "members":  [
+                    {
+                        "id":  "m1",
+                        "name":  "Jogeswar Pradhan",
+                        "relationship":  "Father",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+                                         "m2",
+                                         "m3"
+                                     ],
+                        "parents":  [
+                                        "m10",
+                                        "m11"
+                                    ],
+                        "spouses":  [
+                                        "m4"
+                                    ]
+                    },
+                    {
+                        "id":  "m2",
+                        "name":  "Amresh Pradhan",
+                        "relationship":  "Self",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+                                         "m6"
+                                     ],
+                        "parents":  [
+                                        "m1"
+                                    ],
+                        "spouses":  [
+                                        "m5"
+                                    ]
+                    },
+                    {
+                        "id":  "m3",
+                        "name":  "Abinash Pradhan",
+                        "relationship":  "Brother",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+
+                                     ],
+                        "parents":  [
+                                        "m1"
+                                    ],
+                        "spouses":  [
+
+                                    ]
+                    },
+                    {
+                        "id":  "m4",
+                        "name":  "Sukanti Pradhan",
+                        "relationship":  "Wife",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+
+                                     ],
+                        "parents":  [
+
+                                    ],
+                        "spouses":  [
+                                        "m1"
+                                    ]
+                    },
+                    {
+                        "id":  "m5",
+                        "name":  "Geetanjali Rout",
+                        "relationship":  "Wife",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+                                         "m6"
+                                     ],
+                        "parents":  [
+                                        "m7",
+                                        "m8"
+                                    ],
+                        "spouses":  [
+                                        "m2"
+                                    ]
+                    },
+                    {
+                        "id":  "m6",
+                        "name":  "Anvika Pradhan",
+                        "relationship":  "Daughter",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+
+                                     ],
+                        "parents":  [
+                                        "m2",
+                                        "m5"
+                                    ],
+                        "spouses":  [
+
+                                    ]
+                    },
+                    {
+                        "id":  "m7",
+                        "name":  "Ratnakar Rout",
+                        "relationship":  "Father",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+                                         "m5",
+                                         "m9"
+                                     ],
+                        "parents":  [
+
+                                    ],
+                        "spouses":  [
+                                        "m8"
+                                    ]
+                    },
+                    {
+                        "id":  "m8",
+                        "name":  "Jayanti Rout",
+                        "relationship":  "Mother",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+                                         "m5",
+                                         "m9"
+                                     ],
+                        "parents":  [
+
+                                    ],
+                        "spouses":  [
+                                        "m7"
+                                    ]
+                    },
+                    {
+                        "id":  "m9",
+                        "name":  "Jyoti Prakash Rout",
+                        "relationship":  "Brother",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+
+                                     ],
+                        "parents":  [
+                                        "m7",
+                                        "m8"
+                                    ],
+                        "spouses":  [
+
+                                    ]
+                    },
+                    {
+                        "id":  "m10",
+                        "name":  "Radha Krushna Pradhan",
+                        "relationship":  "Father",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+                                         "m1"
+                                     ],
+                        "parents":  [
+
+                                    ],
+                        "spouses":  [
+                                        "m11"
+                                    ],
+                        "isDeceased":  true
+                    },
+                    {
+                        "id":  "m11",
+                        "name":  "Kanchana Mani Pradhan",
+                        "relationship":  "Mother",
+                        "description":  "",
+                        "image":  "",
+                        "contact":  {
+                                        "phone":  "",
+                                        "email":  ""
+                                    },
+                        "children":  [
+                                         "m1"
+                                     ],
+                        "parents":  [
+
+                                    ],
+                        "spouses":  [
+                                        "m10"
+                                    ],
+                        "isDeceased":  true
+                    }
+                ]
+}

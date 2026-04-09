@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Family Tree Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Family Tree Manager</h1>
+      <p>Canvas-style family tree with spouse grouping, drag-to-pan, and zoom controls.</p>
+    </header>
+
+    <main class="app-layout">
+      <section class="panel tree-panel" aria-label="Family Tree Canvas">
+        <div class="tree-toolbar">
+          <p id="statusText" class="status-text" aria-live="polite"></p>
+          <div class="zoom-controls" aria-label="Zoom Controls">
+            <button id="zoomOutBtn" type="button" title="Zoom Out">-</button>
+            <span id="zoomLevelText" class="zoom-level">100%</span>
+            <button id="zoomInBtn" type="button" title="Zoom In">+</button>
+            <button id="resetZoomBtn" type="button" title="Reset View">Reset View</button>
+          </div>
+        </div>
+        <div id="treeRoot" class="tree-root"></div>
+      </section>
+    </main>
+
+    <template id="memberCardTemplate">
+      <article class="member-card">
+        <img class="member-image" alt="" loading="lazy" />
+        <div class="member-body">
+          <h3 class="member-name"></h3>
+          <p class="member-relationship"></p>
+          <p class="member-description"></p>
+          <p class="member-contact"></p>
+          <p class="member-relations"></p>
+          <div class="member-actions">
+            <button class="toggle-children-btn" type="button"></button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
