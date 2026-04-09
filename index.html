@@ -9,19 +9,13 @@
   <body>
     <header class="app-header">
       <h1>Family Tree Manager</h1>
-      <p>Canvas-style family tree with spouse grouping, drag-to-pan, and zoom controls.</p>
+      <p>Mobile-friendly family tree with spouse grouping and top-down expansion.</p>
     </header>
 
     <main class="app-layout">
       <section class="panel tree-panel" aria-label="Family Tree Canvas">
         <div class="tree-toolbar">
           <p id="statusText" class="status-text" aria-live="polite"></p>
-          <div class="zoom-controls" aria-label="Zoom Controls">
-            <button id="zoomOutBtn" type="button" title="Zoom Out">-</button>
-            <span id="zoomLevelText" class="zoom-level">100%</span>
-            <button id="zoomInBtn" type="button" title="Zoom In">+</button>
-            <button id="resetZoomBtn" type="button" title="Reset View">Reset View</button>
-          </div>
         </div>
         <div id="treeRoot" class="tree-root"></div>
       </section>

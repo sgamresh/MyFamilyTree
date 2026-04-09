@@ -54,7 +54,7 @@ body {
 }
 
 .tree-panel {
-  overflow: hidden;
+  overflow: visible;
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: calc(100vh - 140px);
@@ -64,9 +64,9 @@ body {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--panel-border);
   display: flex;
-  gap: 0.8rem;
+  gap: 0.6rem;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .status-text {
@@ -75,53 +75,24 @@ body {
   font-size: 0.9rem;
 }
 
-.zoom-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.zoom-controls button {
-  border: 1px solid #bddfd8;
-  background: #ebf8f5;
-  color: #134944;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 700;
-  font: inherit;
-  padding: 0.42rem 0.65rem;
-}
-
-.zoom-level {
-  min-width: 56px;
-  text-align: center;
-  color: #18443f;
-  font-size: 0.86rem;
-  font-weight: 600;
-}
-
 .tree-root {
   position: relative;
-  overflow: hidden;
+  overflow: auto;
   min-height: 70vh;
-  cursor: grab;
+  padding: 0.8rem;
   background-image:
     linear-gradient(to right, rgba(139, 184, 174, 0.13) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(139, 184, 174, 0.13) 1px, transparent 1px);
   background-size: 26px 26px;
-}
-
-.tree-root.is-panning {
-  cursor: grabbing;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tree-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: 0 0;
-  will-change: transform;
-  padding: 1.2rem;
+  position: relative;
+  padding: 1.2rem 1.4rem;
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
 }
 
 .tree-node {
@@ -139,6 +110,7 @@ body {
   justify-content: center;
   gap: 0.7rem;
   width: 100%;
+  max-width: 100%;
 }
 
 .branch {
@@ -146,6 +118,7 @@ body {
   margin: 0.2rem 0;
   padding: 0;
   display: flex;
+  width: 100%;
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.7rem;
@@ -331,11 +304,28 @@ body {
 }
 
 @media (max-width: 980px) {
-  .tree-panel {
-    min-height: calc(100vh - 120px);
+  .app-layout {
+    padding: 0.6rem;
   }
 
-  .tree-toolbar {
-    flex-wrap: wrap;
+  .tree-panel {
+    min-height: calc(100vh - 110px);
+  }
+
+  .tree-toolbar,
+  .status-text {
+    font-size: 0.85rem;
+  }
+
+  .tree-root {
+    min-height: 72vh;
+  }
+
+  .member-card {
+    width: min(260px, 86vw);
+  }
+
+  .member-group {
+    gap: 0.5rem;
   }
 }
